@@ -1,5 +1,5 @@
 import type { RequestStreamParser } from "../types";
-import { parseRequestLine, type RequestLine } from "./parseRawHeader";
+import { parseRequestLine, type RequestLine } from "./parseRequestLine";
 import { consumeStream } from "./utils/chunkConsumer";
 import { decodeChunk } from "./utils/decodeChunk";
 

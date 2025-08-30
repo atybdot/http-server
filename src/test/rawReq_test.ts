@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { parseRequestLine } from "@/parseRawHeader";
+import { parseRequestLine } from "@/parseRequestLine";
 
 test("Good GET Request line", () => {
   const r = parseRequestLine("GET / HTTP/1.1\r\nHost: localhost:42069\r\nUser-Agent: curl/7.81.0\r\nAccept: */*\r\n\r\n");
