@@ -47,7 +47,26 @@ export async function parseRequestLineChunk({ data, bufferSize }: RequestStreamP
     // console.log(parserState);
     
     if (parserState === "done") {
-        return parseRequestLine(parsingDataState.join(""))
+        const firstLine = Array.from(requestLines)[0]
+        if (firstLine) {
+            const firstLineObj = parseRequestLine(firstLine)
+            returnValues.set("requestLine", { ...firstLineObj })
+        }
+        const headersArr = Array.from(requestLines).slice(1)
+        // console.log(headers);
+
+        headersArr.forEach(header => {
+            const headerObj = parseHeader(header)
+            // console.log(hreaderObj);
+
+            if (returnValues.has("headers")) {
+                const old_headers = returnValues.get("headers") as Record<string, string>
+                returnValues.set("headers", { ...old_headers, ...Object.fromEntries(headerObj) })
+            } else {
+                returnValues.set("headers", Object.fromEntries(headerObj));
+            }
+        });
+        return returnValues
     }
 
     return 0
