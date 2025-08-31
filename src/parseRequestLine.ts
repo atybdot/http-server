@@ -4,9 +4,8 @@ export interface RequestLine {
     httpVersion: string;
 }
 export function parseRequestLine(string:string): RequestLine {
-    const lines = string.split('\r\n');
-    const requestLine = lines[0]?.split(' ');
-    if (requestLine?.length !== 3 || lines.length < 2) {
+    const requestLine = string.split(' ');
+    if (requestLine?.length !== 3) {
         throw new Error("Invalid Request line");
     }
     const method = requestLine[0] ?? "";
