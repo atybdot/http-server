@@ -24,8 +24,23 @@ export async function parseRequestLineChunk({ data, bufferSize }: RequestStreamP
         }
         const chunk = data instanceof ReadableStream ? await consumeStream(data) : (data.slice(readerIndex, readerIndex + bufferSize).toString());
 
+        // console.log("chunk:", chunk,"\t| readerIndex:", readerIndex);
+        parsedData += chunk?.toString();
+        if (parsedData.includes("\r\n")) {
+            const str = parsedData.split("\r\n")
+
+            if (str.join("\r\n").endsWith("\r\n\r\n")) {
+                parserState = "done"
+                // console.log("EOH");
+                str.forEach((el) => el !== "" ? requestLines.add(el) : null)
+                break
+            }
         }
 
+        if (chunk === null) {
+            // console.log("Stream ended\nWaiting for more data to arrive");
+            break
+        }
         readerIndex += bufferSize;
 
     }
