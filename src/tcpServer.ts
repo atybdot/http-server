@@ -1,3 +1,4 @@
+import { BUFFER_SIZE } from "../constants";
 import { parseRequestLineChunk } from "./parseStreamRequest";
 import { ChunkReader } from "./utils/chunkReader";
 
@@ -24,8 +25,8 @@ const server = Bun.listen({
       // console.log(new TextDecoder().decode(buffer).trim());
       
       // const bufferStream = new ChunkReader(buffer, 4).createReadableStream();
-      const result= await parseRequestLineChunk({data, bufferSize: 4});
-    console.log(result);
+      const result= await parseRequestLineChunk({data, bufferSize: BUFFER_SIZE});
+      console.log(result);
     
     
       // const customParse = parseRequestLineChunk(data)
